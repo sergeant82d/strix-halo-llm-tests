@@ -1,0 +1,56 @@
+{
+  "job": "research-question",
+  "description": "Multi-search research question answered with grounded citations.",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Hermes. Answer with cited sources. Use web_search then web_extract; do at least 3 searches before answering."
+    },
+    {
+      "role": "user",
+      "content": "What are the current best options for running a 35B-class local LLM on a 128GB Strix Halo box in late 2026, and what quantization fits with room for a 32k context? Cite sources."
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "web_search",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "web_extract",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "urls": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "urls"
+          ]
+        }
+      }
+    }
+  ]
+}

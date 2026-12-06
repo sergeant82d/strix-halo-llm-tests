@@ -1,0 +1,10 @@
+{
+ "label": "halogen-0210",
+ "model": "halogen",
+ "max_tokens": 1024,
+ "problems_timed": 164,
+ "wall_s": 438.2,
+ "mean_s_per_problem": 2.66,
+ "hit_token_limit": 4,
+ "eval_results_file": "(not included: per-problem code)"
+}

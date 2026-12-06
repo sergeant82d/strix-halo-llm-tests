@@ -1,0 +1,6 @@
+halogen   1k x1  prefill  1207.7  decode  80.7 tok/s  ttft   0.6 s (n=2)
+halogen  16k x1  prefill  1079.5  decode  60.5 tok/s  ttft  22.2 s (n=2)
+halogen  64k x1  prefill   834.0  decode  70.6 tok/s  ttft  61.4 s (n=1)
+halogen   1k x3  prefill   527.8  decode  26.0 tok/s  ttft   1.6 s (n=6)
+halogen  16k x3  prefill   741.9  decode   4.5 tok/s  ttft  22.5 s (n=6)
+halogen  64k x3  prefill   956.3  decode  18.9 tok/s  ttft  64.9 s (n=3)

@@ -1,0 +1,10 @@
+{
+ "label": "C2",
+ "model": "crucible",
+ "max_tokens": 1024,
+ "problems_timed": 164,
+ "wall_s": 601.6,
+ "mean_s_per_problem": 3.66,
+ "hit_token_limit": 4,
+ "eval_results_file": "(not included: per-problem code)"
+}

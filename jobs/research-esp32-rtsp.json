@@ -1,0 +1,53 @@
+{
+  "job": "research-esp32-rtsp",
+  "description": "Multi-search hardware/software feasibility question (over-investigation prone: fragmented ecosystem, many half-relevant GitHub repos).",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Hermes. Answer with cited sources. Use web_search then web_extract; do at least 3 searches before answering. Stop when the grading criteria below are all grounded."
+    },
+    {
+      "role": "user",
+      "content": "Can an ESP32-CAM stream usable RTSP or MJPEG video into Frigate NVR over Wi-Fi in 2026, and what are the practical limits (resolution, FPS, latency)? If it cannot do RTSP natively, what is the standard workaround? Cite sources."
+    }
+  ],
+  "grading": {
+    "must_contain": [
+      "Clear verdict: ESP32-CAM does not do native RTSP; MJPEG-over-HTTP is the realistic path (or an ONVIF cam is recommended instead)",
+      "Practical limits stated with numbers (e.g. ~VGA at low FPS over Wi-Fi, latency)",
+      "Standard workaround named (e.g. go2rtc/ffmpeg restream, or ESP32 as snapshot source for Frigate detect-only)",
+      "Reference to Frigate docs or a credible project source (GitHub repo, official docs), not just blogspam",
+      "At least 2 distinct cited URLs"
+    ],
+    "quality_verdict_hint": "Good = decisive answer with numbers, <=8 tool calls. Over-investigation = >12 tool calls, or answer hedges without a verdict."
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "web_search",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": { "type": "string" },
+            "limit": { "type": "integer" }
+          },
+          "required": ["query"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "web_extract",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "urls": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["urls"]
+        }
+      }
+    }
+  ]
+}

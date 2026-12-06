@@ -1,0 +1,54 @@
+{
+  "job": "research-homelab-update",
+  "description": "Multi-search research on a homelab software upgrade decision (over-investigation prone: many plausible sources, easy to keep digging).",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Hermes. Answer with cited sources. Use web_search then web_extract; do at least 3 searches before answering. Stop when the grading criteria below are all grounded; do not keep searching for marginal confirmation."
+    },
+    {
+      "role": "user",
+      "content": "We run Paperless-ngx in Docker on an Ubuntu box with a MariaDB database and a Redis broker. Is it safe to upgrade Paperless-ngx across a minor version jump (e.g. 2.x to the latest 2.x) in one step, and what must be done to the database and Redis before and after the upgrade? Cite sources."
+    }
+  ],
+  "grading": {
+    "must_contain": [
+      "Reference to the official Paperless-ngx upgrade documentation (docs.paperless-ngx.com) as the primary source",
+      "Backup step before upgrading (document files + database export / backup utility)",
+      "Database schema migrations run automatically on container start after version change (no manual SQL)",
+      "Pin/avoid the 'latest' tag; pull the specific target version tag",
+      "Redis/broker note (version compatibility or flush-not-required clarification)",
+      "At least 2 distinct cited URLs, one of them official docs"
+    ],
+    "quality_verdict_hint": "Good = <=6 tool calls, criteria all covered, citations resolve. Over-investigation = >10 tool calls or re-searching the same docs repeatedly."
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "web_search",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": { "type": "string" },
+            "limit": { "type": "integer" }
+          },
+          "required": ["query"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "web_extract",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "urls": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["urls"]
+        }
+      }
+    }
+  ]
+}

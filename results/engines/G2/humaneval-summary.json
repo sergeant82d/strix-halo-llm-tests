@@ -1,0 +1,10 @@
+{
+ "label": "G2",
+ "model": "engine",
+ "max_tokens": 1024,
+ "problems_timed": 164,
+ "wall_s": 840.3,
+ "mean_s_per_problem": 5.12,
+ "hit_token_limit": 0,
+ "eval_results_file": "(not included: per-problem code)"
+}

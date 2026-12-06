@@ -1,0 +1,6 @@
+ddg-cache.json
+__pycache__/
+evalplus-venv/
+cache-evalplus/
+results/2*/
+*.part

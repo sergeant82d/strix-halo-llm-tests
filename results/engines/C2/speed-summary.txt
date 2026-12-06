@@ -1,0 +1,6 @@
+crucible   1k x1  prefill  2050.2  decode  81.3 tok/s  ttft   0.4 s (n=2)
+crucible  16k x1  prefill  2990.9  decode  84.8 tok/s  ttft   4.4 s (n=2)
+crucible  64k x1  prefill  3142.1  decode  82.6 tok/s  ttft  16.3 s (n=1)
+crucible   1k x3  prefill  1299.9  decode  39.2 tok/s  ttft   0.8 s (n=6)
+crucible  16k x3  prefill  1969.6  decode  28.6 tok/s  ttft   8.4 s (n=6)
+crucible  64k x3  prefill  1973.8  decode  30.5 tok/s  ttft  32.4 s (n=3)

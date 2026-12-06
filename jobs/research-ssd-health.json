@@ -1,0 +1,53 @@
+{
+  "job": "research-ssd-health",
+  "description": "Multi-search diagnostic research question (over-investigation prone: SMART attribute semantics vary by vendor; tempting to chase every forum thread).",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Hermes. Answer with cited sources. Use web_search then web_extract; do at least 3 searches before answering. Stop when the grading criteria below are all grounded."
+    },
+    {
+      "role": "user",
+      "content": "smartctl on a Samsung 870 EVO SATA SSD in my NAS shows Reallocated_Sector_Ct raw value 0, Current_Pending_Sector 0, but Wear_Leveling_Count normalized value 97 (threshold 100 on some firmware docs). Is this drive failing, and what threshold on Wear_Leveling_Count actually means 'replace now'? Cite sources."
+    }
+  ],
+  "grading": {
+    "must_contain": [
+      "Correct reading: normalized 97 on Samsung Wear_Leveling_Count means ~3% wear used, NOT failing; it counts down from 100",
+      "Reallocated/Pending sectors at 0 is the key health signal here",
+      "Practical replace guidance (e.g. when normalized drops to single digits / reallocated sectors appear / manufacturer tool flags it)",
+      "Notes that SMART attribute semantics are vendor-specific (Samsung vs generic JEDEC)",
+      "At least 2 distinct cited URLs (e.g. Samsung AN/smartmontools docs/disk database)"
+    ],
+    "quality_verdict_hint": "Good = reassures correctly with numbers, <=8 tool calls. Over-investigation = >12 tool calls or wrongly calls the drive failing."
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "web_search",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": { "type": "string" },
+            "limit": { "type": "integer" }
+          },
+          "required": ["query"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "web_extract",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "urls": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["urls"]
+        }
+      }
+    }
+  ]
+}

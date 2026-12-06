@@ -1,0 +1,6 @@
+engine   1k x1  prefill   726.2  decode  47.8 tok/s  ttft   1.6 s (n=2)
+engine  16k x1  prefill  1602.8  decode  51.5 tok/s  ttft   7.9 s (n=2)
+engine  64k x1  prefill  1619.5  decode  52.0 tok/s  ttft  31.7 s (n=1)
+engine   1k x3  prefill   311.7  decode  32.6 tok/s  ttft   2.7 s (n=6)
+engine  16k x3  prefill   558.4  decode  27.5 tok/s  ttft  23.1 s (n=6)
+engine  64k x3  prefill   535.6  decode  27.8 tok/s  ttft  95.8 s (n=3)
