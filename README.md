@@ -6,6 +6,8 @@ These are the scripts and raw results behind my December 2026 tests on a Strix H
 1. **Engines.** Halogen 0.21, Gufo 0.40 and Crucible 0.42, with Qwen3.8 Flash-Next and Qwen4-35B-A3B. Each was tested on speed, HumanEval+, and 3 real agent research jobs.
 2. **Reasoning effort.** What `reasoning_effort` and a round limit do to an agent doing those research jobs.
 
+Full write-up with charts: https://lost-one.com/articles/strix-halo-engine-test-2026-12/
+
 **Hardware:** Minisforum MS-S1 MAX: Ryzen AI Max+ 395 with Radeon 8060S (gfx1151) and 128 GB unified memory. Ubuntu 26.04, kernel 7.0, rootless podman.
 
 ## Results in short
