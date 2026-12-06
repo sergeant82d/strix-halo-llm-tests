@@ -7,6 +7,7 @@ These are the scripts and raw results behind my December 2026 tests on a Strix H
 2. **Reasoning effort.** What `reasoning_effort` and a round limit do to an agent doing those research jobs.
 
 Full write-up with charts: https://lost-one.com/articles/strix-halo-engine-test-2026-12/
+Discussion on r/StrixHalo: https://www.reddit.com/r/StrixHalo/comments/1yelm4i/halogen_vs_gufo_vs_crucible_on_a_395_128_gb/
 
 **Hardware:** Minisforum MS-S1 MAX: Ryzen AI Max+ 395 with Radeon 8060S (gfx1151) and 128 GB unified memory. Ubuntu 26.04, kernel 7.0, rootless podman.
 
