@@ -1,0 +1,6 @@
+{"size": 16384, "turn": "1 fresh", "ttft_s": 6.45, "prompt_tokens": 12686, "cached_tokens": null, "wall_s": 7.14}
+{"size": 16384, "turn": "2 next turn", "ttft_s": 0.17, "prompt_tokens": 12769, "cached_tokens": 12740, "wall_s": 0.2}
+{"size": 16384, "turn": "3 same again", "ttft_s": 0.01, "prompt_tokens": 12769, "cached_tokens": 12769, "wall_s": 0.06}
+{"size": 65536, "turn": "1 fresh", "ttft_s": 25.37, "prompt_tokens": 51235, "cached_tokens": null, "wall_s": 26.19}
+{"size": 65536, "turn": "2 next turn", "ttft_s": 0.14, "prompt_tokens": 51328, "cached_tokens": 51298, "wall_s": 0.18}
+{"size": 65536, "turn": "3 same again", "ttft_s": 0.02, "prompt_tokens": 51328, "cached_tokens": 51328, "wall_s": 0.06}

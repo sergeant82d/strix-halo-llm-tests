@@ -1,0 +1,4 @@
+group,Halogen / Flash-Next,Gufo / Flash-Next Q4,Gufo / Qwen4 Q8,Crucible / Qwen4 EXL3,Gufo / Qwen4 Q4 (new)
+1k prompt,81,48,52,81,94
+16k prompt,61,52,48,85,93
+64k prompt,71,52,51,83,86

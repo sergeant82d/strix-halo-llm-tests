@@ -1,0 +1,7 @@
+label,value,note
+Halogen / Flash-Next (own cache),6.1,"3/3 finished, 52 tool calls"
+"Gufo / Flash-Next, cache off",10.7,"2/3 finished, 65 tool calls"
+"Gufo / Flash-Next, cache on",6.7,"2/3 finished, 69 tool calls"
+"Gufo / Qwen4 Q8, cache off",9.6,"3/3 finished, 48 tool calls"
+"Gufo / Qwen4 Q4, cache on",8.2,"0/3 finished, 83 tool calls"
+Crucible / Qwen4 EXL3,4.0,"3/3 finished, 41 tool calls"

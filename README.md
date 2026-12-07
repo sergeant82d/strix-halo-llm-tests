@@ -34,10 +34,42 @@ At high effort the model never stopped on its own at any round limit; the limit 
 
 The raw per-run data is in `results/`. Charts and the script that draws them are in `charts/`.
 
+## Update, same evening: Gufo with the prompt cache on, and Qwen4 at Q4
+
+A reader on r/StrixHalo runs Gufo 0.40 with Qwen4-35B-A3B **UD-Q4_K_XL** and the prompt cache on, and reported much
+better numbers than my Gufo runs. My first Gufo runs used the Q8_K_XL quant and `--cache-ram-bytes off` (so the speed
+test measured raw prompt reading). The cache-off setting also slowed Gufo on the agent jobs, which resend a growing
+conversation every round. So I ran two more arms, same scripts and image:
+
+- **G1c**: Gufo + Flash-Next UD-Q4_K_XL as before, with the cache on (3 GiB RAM + 64 GiB disk; memory was tight).
+- **G3**: Gufo + Qwen4-35B-A3B UD-Q4_K_XL, cache 14 GiB RAM + 64 GiB disk, 200k context, server effort medium.
+
+| | Halogen | Gufo / Flash-Next, cache off | Gufo / Flash-Next, cache on | Gufo / Qwen4 Q8, cache off | **Gufo / Qwen4 Q4, cache on** | Crucible / Qwen4 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|
+| Decode 1k / 16k / 64k (tok/s) | 81 / 61 / 71 | 48 / 52 / 52 | 64 / 59 / 53 | 52 / 48 / 51 | **94 / 93 / 86** | 81 / 85 / 83 |
+| Prefill 64k (tok/s) | 834 | 1620 | 1676 | 1068 | 2908 | **3142** |
+| First token, fresh 64k prompt | 61 s | 32 s | 31 s | 48 s | 18 s | **16 s** |
+| First token, next turn at 64k | 0.14 s | - | 3.4 s | - | **0.14 s** | - |
+| First token, 64k, 3 at once | 65 s | 96 s | 84 s | 138 s | 50 s | **32 s** |
+| HumanEval+ | **92.7 %** | 91.5 % | 91.5 % | 91.5 % | 90.2 % | 90.2 % |
+| 3 research jobs | 6.1 min | 10.7 min | 6.7 min | 9.6 min | 8.2 min | **4.0 min** |
+| Finished on its own, tool calls | 3/3, 52 | 2/3, 65 | 2/3, 69 | 3/3, 48 | 0/3, 83 | 3/3, 41 |
+
+- **Q4 is what makes Gufo + Qwen4 fast here**: decode up about 75 % and prefill 2.7x over Q8. One request at a time it
+  now matches Crucible; with three long prompts at once Crucible still starts sooner.
+- **The cache matters for agents**: Gufo + Flash-Next went from 10.7 to 6.7 minutes on the research jobs with the cache
+  on, about level with Halogen, which has its own cache (0.14 s to start a follow-up turn). It doesn't change the speed
+  test, which starts every prompt with a random line.
+- **Gufo + Qwen4 Q4 answered all three jobs correctly but never stopped on its own** (83 tool calls, against 48 at Q8).
+  One run each, so that may be noise.
+- New script: `cache_check.py` (fresh long prompt, follow-up turn, same again). Raw data in `results/engines/G1c/`,
+  `G3/` and `halogen/cache.jsonl`; charts `charts/update-*.png` with their numbers in `.csv`.
+
 ## What's here
 
 | File | What it does |
 |:--|:--|
+| `cache_check.py` | Time to first token on a fresh long prompt, then on a follow-up turn: shows whether the server's prompt cache helps an agent. |
 | `engine_speed.py` | Prefill, decode and time to first token from the streamed reply. Same method for every engine; 1k/16k/64k prompts, 1 and 3 at once. |
 | `humaneval_run.py` | Generates HumanEval+ answers (EvalPlus 0.3.1): temperature 0, thinking off, max_tokens 1024. |
 | `humaneval_score.sh` | Scores them in a podman container with **no network**, because it runs the model's code. |
@@ -69,6 +101,18 @@ gufo serve llm -m Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf \
 ```
 
 The Qwen4-35B-A3B run was the same, with `Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf` and `mtp-Qwen4-35B-A3B-Q8_0.gguf`.
+
+The update runs (G1c, G3) added `--userns=keep-id` to `podman run`: Gufo runs as uid 1000 inside the image and refuses a
+cache folder it doesn't own ("invalid cache ownership lock"). G3:
+
+```sh
+gufo serve llm -m Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf \
+  --speculative mtp --mtp-model mtp-Qwen4-35B-A3B-Q8_0.gguf --served-model-name engine \
+  -i 127.0.0.1 -p 8741 -j 3 -c 200192 --reasoning-effort medium \
+  --cache-ram-bytes 15032385536 --cache-disk /path/to/cache/G3 --cache-disk-bytes 68719476736
+```
+
+G1c was the Flash-Next line above with `--cache-ram-bytes 3221225472 --cache-disk /path/to/cache/G1c --cache-disk-bytes 68719476736`.
 
 **Crucible 0.42.10** ([jaedync/crucible-strix-halo](https://github.com/jaedync/crucible-strix-halo)). I built it with podman from the `v0.42.10` tag using its own Dockerfile (base `rocm/dev-ubuntu-24.04:7.2.4`), then ran Qwen4-35B-A3B EXL3 5.05bpw with defaults:
 
