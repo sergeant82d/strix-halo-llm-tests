@@ -53,8 +53,10 @@ hbars("research.png", "3 real agent research jobs, total time", "web search + pa
       COL, "minutes")
 hbars("effort.png", "Thinking effort vs round limit, Halogen / Qwen3.8 Flash-Next",
       "4 research jobs, total time (lower is better); 'finished' = answered before the round limit",
-      ["xhigh, limit 15 (engine default)", "high, limit 15 (agent's setting)", "xhigh, limit 10", "medium, limit 15", "medium, limit 10", "medium, limit 6"],
-      [17.7, 18.6, 10.0, 7.5, 6.8, 7.6],
-      ["0/4 finished, 113 tool calls", "0/4 finished, 116 tool calls", "0/4 finished, 78 tool calls", "4/4 finished, 58 tool calls", "1/4 finished, 60 tool calls", "1/4 finished, 43 tool calls"],
-      ["#257de0"] * 6, "minutes")
+      ["xhigh, limit 15 (engine default)", "xhigh, limit 10", "high, limit 15 (agent's setting)", "high, limit 10", "high, limit 6",
+       "medium, limit 15", "medium, limit 10", "medium, limit 6"],
+      [17.7, 10.0, 18.6, 11.2, 7.0, 7.5, 6.8, 7.6],
+      ["0/4 finished, 113 tool calls", "0/4 finished, 78 tool calls", "0/4 finished, 116 tool calls", "0/4 finished, 83 tool calls",
+       "0/4 finished, 52 tool calls", "4/4 finished, 58 tool calls", "1/4 finished, 60 tool calls", "1/4 finished, 43 tool calls"],
+      ["#257de0"] * 8, "minutes")
 print("ok")

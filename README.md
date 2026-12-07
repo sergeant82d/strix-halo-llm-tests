@@ -26,8 +26,11 @@ Halogen was measured live, on my everyday server with other traffic on it. The o
 |:--|:-:|:-:|:-:|
 | xhigh, 15 (no field = Halogen's default) | 0/4 | 113 | 17.7 min |
 | high, 15 | 0/4 | 116 | 18.6 min |
+| high, 10 / high, 6 | 0/4 / 0/4 | 83 / 52 | 11.2 / 7.0 min |
 | **medium, 15** | **4/4** | **58** | **7.5 min** |
 | medium, 10 / medium, 6 | 1/4 / 1/4 | 60 / 43 | 6.8 / 7.6 min |
+
+At high effort the model never stopped on its own at any round limit; the limit decided when it answered. High with a 6-round limit cost about the same as medium with 15, but every answer was forced.
 
 The raw per-run data is in `results/`. Charts and the script that draws them are in `charts/`.
 
